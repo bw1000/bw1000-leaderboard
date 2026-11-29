@@ -2,6 +2,16 @@
  "rows": [
   {
    "rank": 1,
+   "team": "xdzs2026_b0150 (unregistered)",
+   "official": 91.0,
+   "hidden": 80.5,
+   "weighted": 50.4,
+   "K": 12,
+   "subs": 1,
+   "received": "2026-11-29 14:39:47"
+  },
+  {
+   "rank": 2,
    "team": "xdzs2026_b0210 (unregistered)",
    "official": 84.0,
    "hidden": 72.0,
@@ -11,7 +21,7 @@
    "received": "2026-11-28 18:47:27"
   },
   {
-   "rank": 2,
+   "rank": 3,
    "team": "xdzs2026_b0154 (unregistered)",
    "official": 24.0,
    "hidden": 16.5,
@@ -21,7 +31,7 @@
    "received": "2026-11-28 20:52:01"
   },
   {
-   "rank": 3,
+   "rank": 4,
    "team": "xdzs2026_b0208 (unregistered)",
    "official": 9.0,
    "hidden": 2.5,
@@ -31,9 +41,9 @@
    "received": "2026-11-28 21:30:39"
   }
  ],
- "queue": 1,
+ "queue": 0,
  "total_limit": 2,
  "deadline": "2026-12-01 14:00:00",
  "notice": "11 月 30 日 9:00 左右平台维护 10–30 分钟，期间提交的会保留，维护后自动评测 (maintenance 2026-11-30 about 09:00; uploads are kept)",
- "generated": "2026-11-29 15:12:39"
+ "generated": "2026-11-29 15:37:39"
 }
