@@ -122,6 +122,16 @@
   },
   {
    "rank": 13,
+   "team": "xdzs2026_b0149 (unregistered)",
+   "official": 21.5,
+   "hidden": 18.0,
+   "weighted": 11.5,
+   "K": 5,
+   "subs": 1,
+   "received": "2026-12-01 15:36:56"
+  },
+  {
+   "rank": 14,
    "team": "xdzs2026_b0154 (unregistered)",
    "official": 24.0,
    "hidden": 16.5,
@@ -131,7 +141,7 @@
    "received": "2026-11-28 20:52:01"
   },
   {
-   "rank": 14,
+   "rank": 15,
    "team": "xdzs2026_b0208 (unregistered)",
    "official": 9.0,
    "hidden": 2.5,
@@ -141,9 +151,9 @@
    "received": "2026-11-28 21:30:39"
   }
  ],
- "queue": 2,
+ "queue": 1,
  "total_limit": 2,
  "deadline": "2026-12-01 16:00:00",
  "notice": "提交截止时间延长到 12 月 1 日 16:00，以平台收到提交的时间为准 (deadline extended to 2026-12-01 16:00, platform receive time)",
- "generated": "2026-12-01 19:15:17"
+ "generated": "2026-12-01 19:39:32"
 }
