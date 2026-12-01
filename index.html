@@ -8,18 +8,21 @@
 <style>
 :root {
   --bg: #f5f4ee; --ink: #1f1e1d; --soft: #3d3c38; --muted: #77756d; --faint: #a5a39a; --line: #e2dfd5;
-  --accent: #c15f3c; --hover: #efede5;
+  --accent: #c15f3c; --hover: #efede5; --banner-bg: #f2e0d5; --banner-ink: #5c2a17;
   --serif: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #1f1e1d; --ink: #eeede7; --soft: #d4d2ca; --muted: #a29f96; --faint: #75736c; --line: #34332f;
-          --accent: #d97757; --hover: #282725; }
+          --accent: #d97757; --hover: #282725; --banner-bg: #3b2a22; --banner-ink: #f1d3c3; }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.7 var(--sans);
        -webkit-font-smoothing: antialiased; }
+.banner { background: var(--banner-bg); color: var(--banner-ink); font-size: 14.5px; line-height: 1.55; text-align: center;
+          padding: 10px 20px; }
+.banner b { font-weight: 600; }
 main { max-width: 800px; margin: 0 auto; padding: 64px 20px 80px; }
 h1 { font: 600 40px/1.2 var(--serif); letter-spacing: .02em; margin: 0 0 36px; }
 .meta { display: flex; flex-wrap: wrap; gap: 20px 56px; margin: 0 0 44px; }
@@ -51,6 +54,7 @@ td.o { color: var(--muted); font-size: 13.5px; }
 .sync { margin-top: 36px; color: var(--muted); font-size: 13px; }
 .stale { color: var(--accent); }
 @media (max-width: 640px) {
+  .banner { font-size: 13.5px; padding: 9px 16px; text-align: left; }
   main { padding: 40px 16px 56px; }
   h1 { font-size: 30px; margin-bottom: 28px; }
   .meta { gap: 16px 32px; margin-bottom: 36px; }
@@ -66,6 +70,7 @@ td.o { color: var(--muted); font-size: 13.5px; }
 </style>
 </head>
 <body>
+<div class="banner" id="banner" role="status" hidden></div>
 <main>
   <h1>模型评测排行榜</h1>
   <div class="meta">
@@ -113,6 +118,8 @@ function render(d) {
   const notes = String(d.notice || '').replace(/\s*\([^()]*\)\s*$/, '')   // the platform adds a short English version in brackets
     .split(/\s*\|\s*/).filter(Boolean);                                   // several announcements: separated by " | "
   $('notices').innerHTML = notes.length ? notes.map(t => `<li>${esc(t)}</li>`).join('') : '<li class="none">暂无公告</li>';
+  $('banner').innerHTML = notes.length ? '<b>公告</b>　' + notes.map(esc).join('　·　') : '';   // the current announcements, on top of the page
+  $('banner').hidden = !notes.length;
   const rows = d.rows || [];
   $('rows').innerHTML = rows.map(r => `<tr class="${r.rank === 1 ? 'first' : ''}">
       <td class="rank">${esc(r.rank)}</td><td class="t">${esc(String(r.team).replace(/\s*\(unregistered\)$/, ''))}</td>
